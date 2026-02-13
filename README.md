@@ -1,5 +1,3 @@
-# SistemadeInventarioAI
-se crea un sistema de inventario con ia
 # Sistema de Gestión de Inventarios Empresarial
 
 ## 📋 Descripción General

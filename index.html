@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Inventarios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <div id="app"></div>
+
+    <!-- Modal para Agregar/Editar Producto -->
+    <div id="productModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+            <h2 id="modalTitle" class="text-2xl font-bold mb-4">Agregar Producto</h2>
+            <form id="productForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Nombre</label>
+                    <input id="productName" type="text" class="border p-2 w-full rounded" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Categoría</label>
+                    <select id="productCategory" class="border p-2 w-full rounded" required>
+                        <option value="">Seleccionar...</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Cantidad</label>
+                    <input id="productQuantity" type="number" class="border p-2 w-full rounded" min="0" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Precio Unitario</label>
+                    <input id="productPrice" type="number" class="border p-2 w-full rounded" step="0.01" min="0" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Stock Mínimo</label>
+                    <input id="productMinStock" type="number" class="border p-2 w-full rounded" min="0" required>
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Guardar</button>
+                    <button type="button" onclick="closeProductModal()" class="flex-1 bg-gray-400 text-white p-2 rounded hover:bg-gray-500">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Movimientos -->
+    <div id="movementModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+            <h2 class="text-2xl font-bold mb-4">Registrar Movimiento</h2>
+            <form id="movementForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Producto</label>
+                    <select id="movementProduct" class="border p-2 w-full rounded" required>
+                        <option value="">Seleccionar...</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Tipo de Movimiento</label>
+                    <select id="movementType" class="border p-2 w-full rounded" required>
+                        <option value="entrada">Entrada (Compra)</option>
+                        <option value="salida">Salida (Venta)</option>
+                        <option value="perdida">Pérdida</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Cantidad</label>
+                    <input id="movementQuantity" type="number" class="border p-2 w-full rounded" min="1" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Nota</label>
+                    <textarea id="movementNote" class="border p-2 w-full rounded" rows="3"></textarea>
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-green-500 text-white p-2 rounded hover:bg-green-600">Registrar</button>
+                    <button type="button" onclick="closeMovementModal()" class="flex-1 bg-gray-400 text-white p-2 rounded hover:bg-gray-500">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Usuario -->
+    <div id="userModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+            <h2 id="userModalTitle" class="text-2xl font-bold mb-4">Agregar Usuario</h2>
+            <form id="userForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Nombre Completo</label>
+                    <input id="userName" type="text" class="border p-2 w-full rounded" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Usuario</label>
+                    <input id="userUsername" type="text" class="border p-2 w-full rounded" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Contraseña</label>
+                    <input id="userPassword" type="password" class="border p-2 w-full rounded" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Rol</label>
+                    <select id="userRole" class="border p-2 w-full rounded" required>
+                        <option value="employee">Empleado</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Guardar</button>
+                    <button type="button" onclick="closeUserModal()" class="flex-1 bg-gray-400 text-white p-2 rounded hover:bg-gray-500">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
